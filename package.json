@@ -1,0 +1,103 @@
+{
+    "name": "bl4ckk4t-widget",
+    "displayName": "bl4ckk4t-widget",
+    "description": "Personal Markdown profile widget in the VS Code Panel",
+    "version": "0.0.3",
+    "publisher": "local",
+    "engines": {
+        "vscode": "^1.90.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "activationEvents": [
+        "onView:profileWidget.card"
+    ],
+    "main": "./dist/extension.js",
+    "contributes": {
+        "viewsContainers": {
+            "panel": [
+                {
+                    "id": "profile-widget-panel-container",
+                    "title": "bl4ckk4t",
+                    "icon": "media/icon.svg"
+                }
+            ]
+        },
+        "views": {
+            "profile-widget-panel-container": [
+                {
+                    "type": "webview",
+                    "id": "profileWidget.card",
+                    "name": "Overview"
+                }
+            ]
+        },
+        "commands": [
+            {
+                "command": "profileWidget.editMarkdown",
+                "title": "Profile Widget: Edit PROFILE.md",
+                "icon": "$(edit)"
+            },
+            {
+                "command": "profileWidget.refresh",
+                "title": "Profile Widget: Refresh",
+                "icon": "$(refresh)"
+            }
+        ],
+        "menus": {
+            "view/title": [
+                {
+                    "command": "profileWidget.editMarkdown",
+                    "when": "view == profileWidget.card",
+                    "group": "navigation"
+                },
+                {
+                    "command": "profileWidget.refresh",
+                    "when": "view == profileWidget.card",
+                    "group": "navigation"
+                }
+            ]
+        },
+        "configuration": {
+            "title": "Profile Widget",
+            "properties": {
+                "profileWidget.tabTitle": {
+                    "type": "string",
+                    "default": "bl4ckk4t",
+                    "description": "Custom title displayed on the widget view/tab header."
+                },
+                "profileWidget.markdownPath": {
+                    "type": "string",
+                    "default": "",
+                    "description": "Optional path to a custom Markdown file (supports ~). Leave blank to use the persistent built-in PROFILE.md."
+                }
+            }
+        }
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run package",
+        "compile": "npm run check-types && npm run lint && node esbuild.js",
+        "watch": "npm-run-all -p watch:*",
+        "watch:esbuild": "node esbuild.js --watch",
+        "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+        "package": "npm run check-types && npm run lint && node esbuild.js --production",
+        "check-types": "tsc --noEmit",
+        "lint": "eslint src"
+    },
+    "devDependencies": {
+        "@types/mocha": "^10.0.10",
+        "@types/node": "^20.x",
+        "@types/vscode": "^1.90.0",
+        "@typescript-eslint/eslint-plugin": "^8.0.0",
+        "@typescript-eslint/parser": "^8.0.0",
+        "esbuild": "^0.24.0",
+        "eslint": "^9.0.0",
+        "npm-run-all": "^4.1.5",
+        "typescript": "^5.6.0",
+        "typescript-eslint": "^8.74.0"
+    },
+    "dependencies": {
+        "marked": "^18.0.0"
+    }
+}
